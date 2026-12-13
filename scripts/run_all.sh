@@ -21,11 +21,13 @@ for split in random cliff scaffold; do
   "${python_bin}" train.py \
     --data data/processed/npmmpd_2d3d_explicit_h.pt \
     --strategy "${split}" \
+    --task-id pampa \
     --output-dir "runs/ncmol_pampa/${split}" \
     "${common[@]}"
   "${python_bin}" train.py \
     --data data/processed/npmmpd_2d3d_explicit_h.pt \
     --strategy "${split}" \
+    --task-id pampa \
     --output-dir "runs/ncmol_pampa_jepa/${split}" \
     --jepa-weight 0.1 --jepa-momentum 0.996 \
     "${common[@]}"
@@ -50,6 +52,7 @@ for endpoint in "${endpoints[@]}"; do
       "${python_bin}" train.py \
         --data "data/processed/cell_2d3d_explicit_h/${endpoint}.pt" \
         --strategy "${split}" \
+        --task-id "${endpoint}" \
         --output-dir "runs/ncmol_cell/${endpoint}/${split}/${variant}" \
         "${extra[@]}" "${common[@]}"
     done
@@ -63,7 +66,7 @@ for endpoint in "${endpoints[@]}"; do
       fi
       "${python_bin}" train.py \
         --data "data/processed/cell_2d3d_explicit_h/${endpoint}.pt" \
-        --strategy "${split}" --model-init "${source}" \
+        --strategy "${split}" --task-id "${endpoint}" --model-init "${source}" --transfer-policy cross-task \
         --output-dir "runs/ncmol_pampa_transfer/${endpoint}/${split}/${variant}" \
         "${extra[@]}" "${common[@]}"
     done
