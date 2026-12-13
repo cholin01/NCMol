@@ -91,6 +91,8 @@ while preserving target-task holdouts. The default `molecule-disjoint` policy al
 excludes source training/selection molecules from target holdouts. Task identities
 and transfer ancestry are stored in checkpoints.
 
+The PAMPA-to-cellular adaptation experiments reported in this study use the `cross-task` policy, as explicitly specified in `scripts/run_all.sh`.
+
 Each run produces `best.pt`, `config.json`, `history.jsonl`, `metrics.json`,
 `predictions_val.csv` and `predictions_test.csv`.
 
